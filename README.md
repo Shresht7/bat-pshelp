@@ -6,4 +6,32 @@ Syntax Highlighting for PowerShell Help in [`bat`][bat]
 Get-Help Get-Process | bat -l pshelp
 ```
 
+---
+
+## Why?
+
+Because `Get-Help ... | bat -l man` wasn't cutting it.
+
+## Development
+
+Copy or Symlink the `pshelp.sublime-syntax` file to bat's config `syntaxes` directory (`$(bat --config-dir)/syntaxes`)
+
+Run:
+
+```pwsh
+bat cache --build
+```
+
+To see if `bat` recognizes the custom syntax:
+
+```pwsh
+bat --list-languages | rg pshelp
+```
+
+---
+
+## License
+
+[MIT](./LICENSE)
+
 [bat]: https://github.com/sharkdp/bat 
