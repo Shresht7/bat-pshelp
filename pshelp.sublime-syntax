@@ -12,6 +12,10 @@ contexts:
   - match: '^(?:NAME|SYNOPSIS|SYNTAX|DESCRIPTION|PARAMETERS|INPUTS|OUTPUTS|NOTES|EXAMPLES|RELATED LINKS|REMARKS|TOPIC|SHORT DESCRIPTION|LONG DESCRIPTION|KEYWORDS|SEE ALSO)\s*$'
     scope: keyword.control.pshelp
 
+  # HTTP/HTTPS URLs (placed before cmdlet/parameter rules so URL hyphens don't split)
+  - match: 'https?://[^\s>)]+'
+    scope: markup.underline.link.pshelp
+
   # PowerShell cmdlets (Verb-Noun in PascalCase. e.g. Get-Help, Get-Process, ConvertTo-Json)
   - match: '\b[A-Z][a-zA-Z]*-[A-Z][a-zA-Z0-9]+\b'
     scope: support.function.pshelp
