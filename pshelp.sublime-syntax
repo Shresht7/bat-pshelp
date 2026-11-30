@@ -73,6 +73,10 @@ contexts:
     - match: '(?:\$_|\$[A-Za-z_][A-Za-z0-9_:]*)'
       scope: variable.parameter.pshelp
 
+    # .NET Stuff (System.Management.Automation...)
+    - match: '\[?System(?:\.[A-Za-z0-9_]+)+(?:\[\])?\]?'
+      scope: storage.type.dotnet.pshelp
+
     # Callouts (e.g., > [!NOTE], > [!IMPORTANT], > [!WARNING])
     - match: '^(\s*>+\s*)(\[![A-Z]+\])(.*)$'
       captures:
