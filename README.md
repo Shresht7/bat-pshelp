@@ -28,6 +28,16 @@ To see if `bat` recognizes the custom syntax:
 bat --list-languages | rg pshelp
 ```
 
+Test it with:
+
+```pwsh
+Get-Help Get-Process -Full | bat -l pshelp
+```
+
+```pwsh
+Get-Command -ListImported | Get-Random | Get-Help | bat -l pshelp
+```
+
 ---
 
 ## License
