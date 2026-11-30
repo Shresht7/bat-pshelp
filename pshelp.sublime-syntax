@@ -47,3 +47,7 @@ contexts:
     captures:
       1: entity.name.tag.metadata.pshelp
       2: constant.language.metadata.pshelp
+
+  # Conceptual help topics (e.g. about_Arrays, about_Comparison_Operators)
+  - match: '\babout_[A-Za-z0-9_]+\b'
+    scope: entity.name.type.topic.pshelp
