@@ -55,3 +55,11 @@ contexts:
   # Conceptual help topics (e.g. about_Arrays, about_Comparison_Operators)
   - match: '\babout_[A-Za-z0-9_]+\b'
     scope: entity.name.type.topic.pshelp
+
+  # PowerShell Booleans and Null Constants
+  - match: '\$(?:true|false|null)\b'
+    scope: constant.language.pshelp
+
+  # PowerShell Variables (e.g. $Name, $PSItem, $Env:PATH, $_)
+  - match: '\$(?:[A-Za-z_][A-Za-z0-9_:]*|_)\b'
+    scope: variable.other.readwrite.pshelp
