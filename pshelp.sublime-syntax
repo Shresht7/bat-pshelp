@@ -27,3 +27,9 @@ contexts:
   # Optional Syntax Brackets
   - match: '[\[\]]'
     scope: comment.punctuation.pshelp
+
+  # Example Subheaders ("---- EXAMPLE 1 ----" or "Example 1: ...")
+  - match: '^\s*-{3,}\s*EXAMPLE\s+\d+.*-{3,}\s*$'
+    scope: markup.heading.example.pshelp
+  - match: '\s*Example\s+\d+:.*$'
+    scope: markup.heading.example.pshelp
