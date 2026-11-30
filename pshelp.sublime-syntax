@@ -27,6 +27,10 @@ contexts:
     - match: '<[A-Za-z0-9_\[\]\.\s]+>'
       scope: comment.punctuation.pshelp
 
+    # Enum / allowed-value choice sets in braces (e.g., {Date | Time | DateTime})
+    - match: '\{[A-Za-z0-9_]+(?:\s*\|\s*[A-Za-z0-9_]+)+\}'
+      scope: constant.other.enum.pshelp
+
     # Example Subheaders ("---- EXAMPLE 1 ----" or "Example 1: ...")
     - match: '^\s*-{2,}\s*EXAMPLE\s+\d+.*-{2,}\s*$'
       scope: markup.heading.example.pshelp
