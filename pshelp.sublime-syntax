@@ -33,3 +33,11 @@ contexts:
     scope: markup.heading.example.pshelp
   - match: '\s*Example\s+\d+:.*$'
     scope: markup.heading.example.pshelp
+
+  # PS> Prompt followed by embedded native PowerShell highlighting
+  - match: '^(\s*)(PS(?:\s+[^>\n]*)?>)(\s*)'
+    captures:
+      2: keyword.control.prompt.pshelp
+    embed: 'scope:source.powershell'
+    embed_scope: source.powershell.embedded.pshelp
+    escape: '$'
