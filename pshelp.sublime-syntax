@@ -57,9 +57,13 @@ contexts:
     - match: '[\[\]]'
       scope: comment.punctuation.pshelp
 
-    # Markdown `Backticks`
-    - match: '\`[^\s-]*\`'
-      scope: entity.name.type.topic.pshelp
+    # Inline PowerShell expression inside single backticks
+    - match: "(`)"
+      captures:
+        1: punctuation.definition.code.pshelp
+      embed: "scope:source.powershell"
+      embed_scope: source.powershell.embedded.inline.pshelp
+      escape: "`"
 
     # PowerShell Booleans and Null Constants
     - match: '\$(?:true|false|null)\b'
