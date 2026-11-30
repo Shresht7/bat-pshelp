@@ -41,3 +41,9 @@ contexts:
     embed: 'scope:source.powershell'
     embed_scope: source.powershell.embedded.pshelp
     escape: '$'
+
+  # Parameter Metadata Table Rows under PARAMETERS
+  - match: '^\s*(Required\?|Position\?|Default value|Accept pipeline input\?|Accept wildcard characters\?|Aliases)\s+(.*)$'
+    captures:
+      1: entity.name.tag.metadata.pshelp
+      2: constant.language.metadata.pshelp
