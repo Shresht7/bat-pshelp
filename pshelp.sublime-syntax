@@ -7,7 +7,6 @@ scope: text.pshelp
 
 contexts:
   main:
-  
     # Headers (e.g. NAME, SYNOPSIS, DESCRIPTION, PARAMETERS, EXAMPLE etc)
     - match: '^(?:NAME|SYNOPSIS|SYNTAX|DESCRIPTION|PARAMETERS|INPUTS|OUTPUTS|NOTES|EXAMPLES|RELATED LINKS|REMARKS|TOPIC|SHORT DESCRIPTION|LONG DESCRIPTION|KEYWORDS|SEE ALSO)\s*$'
       scope: keyword.control.pshelp
@@ -19,7 +18,7 @@ contexts:
     # PowerShell cmdlets (Verb-Noun in PascalCase. e.g. Get-Help, Get-Process, ConvertTo-Json)
     - match: '\b[A-Z][a-zA-Z]*-[A-Z][a-zA-Z0-9]+\b'
       scope: support.function.pshelp
-    
+
     # Parameter Switches (e.g. -Name, -Force, [-Path])
     - match: '(?<=[\s\[])-[A-Za-z][A-Za-z0-9_]*\b'
       scope: variable.parameter.pshelp
@@ -29,7 +28,9 @@ contexts:
       scope: comment.punctuation.pshelp
 
     # Example Subheaders ("---- EXAMPLE 1 ----" or "Example 1: ...")
-    - match: '^\s*-{3,}\s*EXAMPLE\s+\d+.*-{3,}\s*$'
+    - match: '^\s*-{2,}\s*EXAMPLE\s+\d+.*-{2,}\s*$'
+      scope: markup.heading.example.pshelp
+    - match: '^\s*-{2,}\s*Example\s+\d+.*-{2,}\s*$'
       scope: markup.heading.example.pshelp
     - match: '^\s*Example\s+\d+:.*$'
       scope: markup.heading.example.pshelp
@@ -38,9 +39,9 @@ contexts:
     - match: '^(\s*)(PS(?:\s+[^>\n]*)?>)(\s*)'
       captures:
         2: keyword.control.prompt.pshelp
-      embed: 'scope:source.powershell'
+      embed: "scope:source.powershell"
       embed_scope: source.powershell.embedded.pshelp
-      escape: '$'
+      escape: '\n'
 
     # Parameter Metadata Table Rows under PARAMETERS
     - match: '^\s*(Required\?|Position\?|Default value|Accept pipeline input\?|Accept wildcard characters\?|Aliases)\s+(.*)$'
@@ -52,22 +53,18 @@ contexts:
     - match: '\babout_[A-Za-z0-9_]+\b'
       scope: entity.name.type.topic.pshelp
 
+    # Optional Syntax Brackets
+    - match: '[\[\]]'
+      scope: comment.punctuation.pshelp
+
+    # Markdown `Backticks`
+    - match: '\`[^\s-]*\`'
+      scope: entity.name.type.topic.pshelp
+
     # PowerShell Booleans and Null Constants
     - match: '\$(?:true|false|null)\b'
       scope: constant.language.pshelp
 
     # PowerShell Variables (e.g. $Name, $PSItem, $Env:PATH, $_)
-    - match: '\$(?:[A-Za-z_][A-Za-z0-9_:]*|_)\b'
+    - match: '\b\$(?:[A-Za-z_][A-Za-z0-9_:]*|_)\b'
       scope: variable.other.readwrite.pshelp
-
-    # .NET types (e.g. [string], [System.Int32[]])
-    - match: '\[[A-Za-z][A-Za-z0-9_\.]*(?:\[\])?\]'
-      scope: storage.type.pshelp
-
-    # Optional Syntax Brackets
-    - match: '[\[\]]'
-      scope: comment.punctuation.pshelp
-
-    # Markdown `backtick`
-    - match: '`[^`\n]+`'
-      scope: markup.raw.inline.pshelp
