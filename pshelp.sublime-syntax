@@ -1,0 +1,11 @@
+%YAML 1.2
+---
+name: pshelp
+file_extensions:
+  - help.pshelp
+scope: text.pshelp
+
+contexts:
+  main:
+  - match: '^(?:NAME|SYNOPSIS|SYNTAX|DESCRIPTION|PARAMETERS|INPUTS|OUTPUTS|NOTES|EXAMPLES|RELATED LINKS|REMARKS|TOPIC|SHORT DESCRIPTION|LONG DESCRIPTION|KEYWORDS|SEE ALSO)\s*$'
+    scope: markup.heading.section.pshelp
