@@ -72,3 +72,10 @@ contexts:
     # PowerShell Variables (e.g. $Name, $PSItem, $Env:PATH, $_)
     - match: '(?:\$_|\$[A-Za-z_][A-Za-z0-9_:]*)'
       scope: variable.parameter.pshelp
+
+    # Callouts (e.g., > [!NOTE], > [!IMPORTANT], > [!WARNING])
+    - match: '^(\s*>+\s*)(\[![A-Z]+\])(.*)$'
+      captures:
+        1: comment.punctuation.callout.pshelp
+        2: entity.name.tag.callout.pshelp
+        3: markup.bold.callout.pshelp
