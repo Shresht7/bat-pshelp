@@ -68,3 +68,6 @@ contexts:
     - match: '[\[\]]'
       scope: comment.punctuation.pshelp
 
+    # Markdown `backtick`
+    - match: '`[^`\n]+`'
+      scope: markup.raw.inline.pshelp
