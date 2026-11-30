@@ -7,5 +7,19 @@ scope: text.pshelp
 
 contexts:
   main:
+  
+  # Headers (e.g. NAME, SYNOPSIS, DESCRIPTION, PARAMETERS, EXAMPLE etc)
   - match: '^(?:NAME|SYNOPSIS|SYNTAX|DESCRIPTION|PARAMETERS|INPUTS|OUTPUTS|NOTES|EXAMPLES|RELATED LINKS|REMARKS|TOPIC|SHORT DESCRIPTION|LONG DESCRIPTION|KEYWORDS|SEE ALSO)\s*$'
-    scope: markup.heading.section.pshelp
+    scope: keyword.control.pshelp
+
+  # Parameter Switches (e.g. -Name, -Force, [-Path])
+  - match: '(?<=[\s\[])-[A-Za-z][A-Za-z0-9_]*\b'
+    scope: variable.parameter.pshelp
+
+  # Type Placeholders (e.g. <String[]>, <SwitchParameters>, <CommonParameters>)
+  - match: '<[A-Za-z0-9_\[\]\.\s]+>'
+    scope: comment.punctuation.pshelp
+
+  # Optional Syntax Brackets
+  - match: '[\[\]]'
+    scope: comment.punctuation.pshelp
