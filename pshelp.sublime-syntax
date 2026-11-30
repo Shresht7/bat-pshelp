@@ -8,58 +8,63 @@ scope: text.pshelp
 contexts:
   main:
   
-  # Headers (e.g. NAME, SYNOPSIS, DESCRIPTION, PARAMETERS, EXAMPLE etc)
-  - match: '^(?:NAME|SYNOPSIS|SYNTAX|DESCRIPTION|PARAMETERS|INPUTS|OUTPUTS|NOTES|EXAMPLES|RELATED LINKS|REMARKS|TOPIC|SHORT DESCRIPTION|LONG DESCRIPTION|KEYWORDS|SEE ALSO)\s*$'
-    scope: keyword.control.pshelp
+    # Headers (e.g. NAME, SYNOPSIS, DESCRIPTION, PARAMETERS, EXAMPLE etc)
+    - match: '^(?:NAME|SYNOPSIS|SYNTAX|DESCRIPTION|PARAMETERS|INPUTS|OUTPUTS|NOTES|EXAMPLES|RELATED LINKS|REMARKS|TOPIC|SHORT DESCRIPTION|LONG DESCRIPTION|KEYWORDS|SEE ALSO)\s*$'
+      scope: keyword.control.pshelp
 
-  # HTTP/HTTPS URLs (placed before cmdlet/parameter rules so URL hyphens don't split)
-  - match: 'https?://[^\s>)]+'
-    scope: markup.underline.link.pshelp
+    # HTTP/HTTPS URLs (placed before cmdlet/parameter rules so URL hyphens don't split)
+    - match: 'https?://[^\s>)]+'
+      scope: markup.underline.link.pshelp
 
-  # PowerShell cmdlets (Verb-Noun in PascalCase. e.g. Get-Help, Get-Process, ConvertTo-Json)
-  - match: '\b[A-Z][a-zA-Z]*-[A-Z][a-zA-Z0-9]+\b'
-    scope: support.function.pshelp
-  
-  # Parameter Switches (e.g. -Name, -Force, [-Path])
-  - match: '(?<=[\s\[])-[A-Za-z][A-Za-z0-9_]*\b'
-    scope: variable.parameter.pshelp
+    # PowerShell cmdlets (Verb-Noun in PascalCase. e.g. Get-Help, Get-Process, ConvertTo-Json)
+    - match: '\b[A-Z][a-zA-Z]*-[A-Z][a-zA-Z0-9]+\b'
+      scope: support.function.pshelp
+    
+    # Parameter Switches (e.g. -Name, -Force, [-Path])
+    - match: '(?<=[\s\[])-[A-Za-z][A-Za-z0-9_]*\b'
+      scope: variable.parameter.pshelp
 
-  # Type Placeholders (e.g. <String[]>, <SwitchParameters>, <CommonParameters>)
-  - match: '<[A-Za-z0-9_\[\]\.\s]+>'
-    scope: comment.punctuation.pshelp
+    # Type Placeholders (e.g. <String[]>, <SwitchParameters>, <CommonParameters>)
+    - match: '<[A-Za-z0-9_\[\]\.\s]+>'
+      scope: comment.punctuation.pshelp
 
-  # Optional Syntax Brackets
-  - match: '[\[\]]'
-    scope: comment.punctuation.pshelp
+    # Example Subheaders ("---- EXAMPLE 1 ----" or "Example 1: ...")
+    - match: '^\s*-{3,}\s*EXAMPLE\s+\d+.*-{3,}\s*$'
+      scope: markup.heading.example.pshelp
+    - match: '^\s*Example\s+\d+:.*$'
+      scope: markup.heading.example.pshelp
 
-  # Example Subheaders ("---- EXAMPLE 1 ----" or "Example 1: ...")
-  - match: '^\s*-{3,}\s*EXAMPLE\s+\d+.*-{3,}\s*$'
-    scope: markup.heading.example.pshelp
-  - match: '\s*Example\s+\d+:.*$'
-    scope: markup.heading.example.pshelp
+    # PS> Prompt followed by embedded native PowerShell highlighting
+    - match: '^(\s*)(PS(?:\s+[^>\n]*)?>)(\s*)'
+      captures:
+        2: keyword.control.prompt.pshelp
+      embed: 'scope:source.powershell'
+      embed_scope: source.powershell.embedded.pshelp
+      escape: '$'
 
-  # PS> Prompt followed by embedded native PowerShell highlighting
-  - match: '^(\s*)(PS(?:\s+[^>\n]*)?>)(\s*)'
-    captures:
-      2: keyword.control.prompt.pshelp
-    embed: 'scope:source.powershell'
-    embed_scope: source.powershell.embedded.pshelp
-    escape: '$'
+    # Parameter Metadata Table Rows under PARAMETERS
+    - match: '^\s*(Required\?|Position\?|Default value|Accept pipeline input\?|Accept wildcard characters\?|Aliases)\s+(.*)$'
+      captures:
+        1: entity.name.tag.metadata.pshelp
+        2: constant.language.metadata.pshelp
 
-  # Parameter Metadata Table Rows under PARAMETERS
-  - match: '^\s*(Required\?|Position\?|Default value|Accept pipeline input\?|Accept wildcard characters\?|Aliases)\s+(.*)$'
-    captures:
-      1: entity.name.tag.metadata.pshelp
-      2: constant.language.metadata.pshelp
+    # Conceptual help topics (e.g. about_Arrays, about_Comparison_Operators)
+    - match: '\babout_[A-Za-z0-9_]+\b'
+      scope: entity.name.type.topic.pshelp
 
-  # Conceptual help topics (e.g. about_Arrays, about_Comparison_Operators)
-  - match: '\babout_[A-Za-z0-9_]+\b'
-    scope: entity.name.type.topic.pshelp
+    # PowerShell Booleans and Null Constants
+    - match: '\$(?:true|false|null)\b'
+      scope: constant.language.pshelp
 
-  # PowerShell Booleans and Null Constants
-  - match: '\$(?:true|false|null)\b'
-    scope: constant.language.pshelp
+    # PowerShell Variables (e.g. $Name, $PSItem, $Env:PATH, $_)
+    - match: '\$(?:[A-Za-z_][A-Za-z0-9_:]*|_)\b'
+      scope: variable.other.readwrite.pshelp
 
-  # PowerShell Variables (e.g. $Name, $PSItem, $Env:PATH, $_)
-  - match: '\$(?:[A-Za-z_][A-Za-z0-9_:]*|_)\b'
-    scope: variable.other.readwrite.pshelp
+    # .NET types (e.g. [string], [System.Int32[]])
+    - match: '\[[A-Za-z][A-Za-z0-9_\.]*(?:\[\])?\]'
+      scope: storage.type.pshelp
+
+    # Optional Syntax Brackets
+    - match: '[\[\]]'
+      scope: comment.punctuation.pshelp
+
