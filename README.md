@@ -3,8 +3,10 @@
 Syntax Highlighting for PowerShell Help in [`bat`][bat]
 
 ```pwsh
-Get-Help Get-Process | bat -l pshelp
+Get-Help Get-Process -Full | bat -l pshelp
 ```
+
+![Showcase Example](./showcase.png)
 
 ---
 
