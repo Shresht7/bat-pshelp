@@ -14,7 +14,7 @@ Get-Help Get-Process -Full | bat -l pshelp
 
 Because `Get-Help ... | bat -l man` wasn't cutting it.
 
-## Development
+## Install
 
 Copy or Symlink the `pshelp.sublime-syntax` file to bat's config `syntaxes` directory (`$(bat --config-dir)/syntaxes`)
 
@@ -30,7 +30,7 @@ To see if `bat` recognizes the custom syntax:
 bat --list-languages | rg pshelp
 ```
 
-Test it with:
+Test run:
 
 ```pwsh
 Get-Help Get-Process -Full | bat -l pshelp
