@@ -12,6 +12,10 @@ contexts:
   - match: '^(?:NAME|SYNOPSIS|SYNTAX|DESCRIPTION|PARAMETERS|INPUTS|OUTPUTS|NOTES|EXAMPLES|RELATED LINKS|REMARKS|TOPIC|SHORT DESCRIPTION|LONG DESCRIPTION|KEYWORDS|SEE ALSO)\s*$'
     scope: keyword.control.pshelp
 
+  # PowerShell cmdlets (Verb-Noun in PascalCase. e.g. Get-Help, Get-Process, ConvertTo-Json)
+  - match: '\b[A-Z][a-zA-Z]*-[A-Z][a-zA-Z0-9]+\b'
+    scope: support.function.pshelp
+  
   # Parameter Switches (e.g. -Name, -Force, [-Path])
   - match: '(?<=[\s\[])-[A-Za-z][A-Za-z0-9_]*\b'
     scope: variable.parameter.pshelp
