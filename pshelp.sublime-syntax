@@ -70,5 +70,5 @@ contexts:
       scope: constant.language.pshelp
 
     # PowerShell Variables (e.g. $Name, $PSItem, $Env:PATH, $_)
-    - match: '\b\$(?:[A-Za-z_][A-Za-z0-9_:]*|_)\b'
-      scope: variable.other.readwrite.pshelp
+    - match: '(?:\$_|\$[A-Za-z_][A-Za-z0-9_:]*)'
+      scope: variable.parameter.pshelp
